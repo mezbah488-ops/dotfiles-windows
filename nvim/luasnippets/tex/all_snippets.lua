@@ -673,7 +673,7 @@ return {
   -- EQUATION ENVIRONMENTS
   -- ============================================================================
   s({ trig = 'aln', snippetType = 'autosnippet' }, fmta('\\begin{align}\n\t<> \\label{eq:<>}\n\\end{align}', { i(1), i(2) })),
-  s({ trig = 'spl', snippetType = 'autosnippet' }, fmta('\\begin{split}\n\t<> &= <> \\\\\n\t<>\n\\end{split}', { i(1), i(2), i(0) })),
+  s({ trig = 'spl;', snippetType = 'autosnippet' }, fmta('\\begin{split}\n\t<> &= <> \\\\\n\t<>\n\\end{split}', { i(1), i(2), i(0) })),
   s({ trig = 'gat', snippetType = 'autosnippet' }, fmta('\\begin{gather*}\n\t<>\n\\end{gather*}', { i(1) })),
   s(
     { trig = ';case', snippetType = 'autosnippet' },

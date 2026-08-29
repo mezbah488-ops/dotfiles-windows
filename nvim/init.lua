@@ -1100,6 +1100,7 @@ require('lazy').setup({
   require 'kickstart.plugins.zen-mode',
   require 'kickstart.plugins.toggleterm',
   require 'kickstart.plugins.inkscape-figures',
+  require 'kickstart.plugins.lazygit',
 
   --colorschemes:
   --require 'kickstart.plugins.kanagawa',
