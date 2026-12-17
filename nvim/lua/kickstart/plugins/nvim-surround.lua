@@ -1,11 +1,14 @@
 return {
   'kylechui/nvim-surround',
-  version = '^4.0.0', -- Use for stability; omit to use `main` branch for the latest features
+  version = '*',
   event = 'VeryLazy',
-  -- Optional: See `:h nvim-surround.configuration` and `:h nvim-surround.setup` for details
-  -- config = function()
-  --     require("nvim-surround").setup({
-  --         -- Put your configuration here
-  --     })
-  -- end
+  config = function()
+    require('nvim-surround').setup {}
+
+    -- Direct bracket-key surround in visual mode
+    local brackets = { '(', ')', '{', '}', '[', ']' }
+    for _, char in ipairs(brackets) do
+      vim.keymap.set('v', char, '<Plug>(nvim-surround-visual)' .. char, { desc = 'Surround with ' .. char })
+    end
+  end,
 }

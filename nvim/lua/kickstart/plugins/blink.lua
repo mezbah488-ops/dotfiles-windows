@@ -1,3 +1,22 @@
+local function in_latex_reference()
+  if vim.bo.filetype ~= 'tex' then
+    return false
+  end
+
+  local col = vim.api.nvim_win_get_cursor(0)[2]
+  local line = vim.api.nvim_get_current_line():sub(1, col)
+
+  local cmd = line:match '\\(%a+)%*?%s*{[^{}]*$'
+
+  if not cmd then
+    return false
+  end
+
+  cmd = cmd:lower()
+
+  return cmd:match 'ref$' ~= nil or cmd:find('cite', 1, true) ~= nil
+end
+
 return {
   { -- Autocompletion
     'saghen/blink.cmp',
@@ -18,9 +37,7 @@ return {
         end)(),
 
         dependencies = {
-          {
-            'rafamadriz/friendly-snippets',
-          },
+          { 'rafamadriz/friendly-snippets' },
         },
 
         config = function()
@@ -57,13 +74,10 @@ return {
     --- @type blink.cmp.Config
     opts = {
       keymap = {
-        preset = 'default',
+        preset = 'enter',
 
         -- Manually open completion menu
         ['<C-l>'] = { 'show' },
-
-        -- Accept completion/ghost text with Enter
-        ['<CR>'] = { 'accept', 'fallback' },
 
         -- LuaSnip navigation
         ['<C-j>'] = { 'snippet_forward', 'fallback' },
@@ -75,9 +89,12 @@ return {
       },
 
       completion = {
-        -- Do not automatically show completion suggestions
         menu = {
-          auto_show = false,
+          -- Automatically show the menu only for
+          -- LaTeX references and citations
+          auto_show = function()
+            return in_latex_reference()
+          end,
         },
 
         documentation = {
@@ -85,13 +102,24 @@ return {
           auto_show_delay_ms = 500,
         },
 
-        trigger = {
-          show_in_snippet = false,
+        list = {
+          selection = {
+            preselect = true,
+            auto_insert = false,
+          },
         },
 
+        trigger = {
+          show_in_snippet = true,
+        },
+
+        -- Show inline suggestions without opening the menu
         ghost_text = {
-          -- Show inline completion suggestions
           enabled = true,
+          show_with_selection = true,
+          show_without_selection = true,
+          show_with_menu = false,
+          show_without_menu = true,
         },
       },
 
@@ -104,10 +132,37 @@ return {
           'lazydev',
         },
 
+        per_filetype = {
+          tex = function()
+            if in_latex_reference() then
+              -- Only VimTeX completions for
+              -- references and citations
+              return { 'omni' }
+            end
+
+            -- Normal completion sources for ghost text
+            return {
+              'omni',
+              'lsp',
+              'path',
+              'snippets',
+              'buffer',
+            }
+          end,
+        },
+
         providers = {
           lazydev = {
             module = 'lazydev.integrations.blink',
             score_offset = 100,
+          },
+
+          omni = {
+            override = {
+              get_trigger_characters = function()
+                return { '{', ':', ',' }
+              end,
+            },
           },
         },
       },

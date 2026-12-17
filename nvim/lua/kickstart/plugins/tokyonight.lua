@@ -7,6 +7,6 @@ return {
         comments = { italic = false },
       },
     }
-    vim.cmd.colorscheme 'quiet'
+    vim.cmd.colorscheme 'tokyonight'
   end,
 }

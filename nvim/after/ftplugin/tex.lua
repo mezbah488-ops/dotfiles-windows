@@ -169,7 +169,7 @@ if servername and servername ~= '' then
 end
 
 -- Manual forward search (root-aware, PATH-independent Sumatra lookup)
-vim.keymap.set('n', '<leader>fs', function()
+vim.keymap.set('n', '<leader>p', function()
   if not sumatra_path then
     vim.notify('SumatraPDF.exe not found in known install locations', vim.log.levels.ERROR)
     return

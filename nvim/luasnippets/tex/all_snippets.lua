@@ -400,7 +400,7 @@ return {
   -- SUMS & INTEGRALS
   -- ============================================================================
   s(
-    { trig = '([^%a])sM', wordTrig = false, regTrig = true, snippetType = 'autosnippet' },
+    { trig = '([^%a])sum', wordTrig = false, regTrig = true, snippetType = 'autosnippet' },
     fmta('<>\\sum_{<>}', {
       f(function(_, snip)
         return snip.captures[1]
@@ -410,7 +410,7 @@ return {
     { condition = tex.in_mathzone }
   ),
   s(
-    { trig = '([^%a])smm', wordTrig = false, regTrig = true, snippetType = 'autosnippet' },
+    { trig = '([^%a])summ', wordTrig = false, regTrig = true, snippetType = 'autosnippet' },
     fmta('<>\\sum_{<>}^{<>}', {
       f(function(_, snip)
         return snip.captures[1]
@@ -644,9 +644,9 @@ return {
 
   s({ trig = 'expt', snippetType = 'autosnippet' }, fmta('\\langle <> | <> | <> \\rangle', { i(1), i(2), i(3) }), { condition = tex.in_mathzone }),
 
-  s({ trig = 'ipc', snippetType = 'autosnippet' }, fmta('\\langle <> , <> \\rangle', { i(1), i(2) }), { condition = tex.in_mathzone }),
+  s({ trig = 'inp', snippetType = 'autosnippet' }, fmta('\\langle <> , <> \\rangle', { i(1), i(2) }), { condition = tex.in_mathzone }),
 
-  s({ trig = 'oprod', snippetType = 'autosnippet' }, fmta('| <> \\rangle \\langle <> |', { i(1), i(2) }), { condition = tex.in_mathzone }),
+  s({ trig = 'outp', snippetType = 'autosnippet' }, fmta('| <> \\rangle \\langle <> |', { i(1), i(2) }), { condition = tex.in_mathzone }),
 
   -- ============================================================================
   -- MISC MATH COMMANDS
@@ -672,15 +672,15 @@ return {
   -- ============================================================================
   -- EQUATION ENVIRONMENTS
   -- ============================================================================
-  s({ trig = 'aln', snippetType = 'autosnippet' }, fmta('\\begin{align}\n\t<> \\label{eq:<>}\n\\end{align}', { i(1), i(2) })),
-  s({ trig = 'spl;', snippetType = 'autosnippet' }, fmta('\\begin{split}\n\t<> &= <> \\\\\n\t<>\n\\end{split}', { i(1), i(2), i(0) })),
+  s({ trig = 'align', snippetType = 'autosnippet' }, fmta('\\begin{align}\n\t<> \\label{eq:<>}\n\\end{align}', { i(1), i(2) })),
+  s({ trig = 'split;', snippetType = 'autosnippet' }, fmta('\\begin{split}\n\t<> &= <> \\\\\n\t<>\n\\end{split}', { i(1), i(2), i(0) })),
   s({ trig = 'gat', snippetType = 'autosnippet' }, fmta('\\begin{gather*}\n\t<>\n\\end{gather*}', { i(1) })),
   s(
     { trig = ';case', snippetType = 'autosnippet' },
     fmta('\\begin{cases}\n\t<>, & \\text{if } <> \\\\\n\t<>, & \\text{otherwise}\n\\end{cases}', { i(1), i(2), i(3) })
   ),
-  s({ trig = 'eqref', snippetType = 'autosnippet' }, fmta('Eq.\\eqref{eq:<>}', { i(1) })),
-  s({ trig = 'label;', snippetType = 'autosnippet' }, fmta('\\label{eq:<>}', { i(1) })),
+  s({ trig = 'eqr', snippetType = 'autosnippet' }, fmta('Eq.\\eqref{eq:<>}', { i(1) })),
+  s({ trig = 'l;', snippetType = 'autosnippet' }, fmta('\\label{eq:<>}', { i(1) })),
 
   -- ============================================================================
   -- DOCUMENT / ENVIRONMENT EXTRAS
@@ -699,7 +699,6 @@ return {
   s({ trig = 'exref', snippetType = 'autosnippet' }, fmta('\\ref{ex:<>}', { i(1) })),
   s({ trig = 'ref;', snippetType = 'autosnippet' }, fmta('\\ref{<>}', { i(1) })),
   s({ trig = 'thm', snippetType = 'autosnippet' }, fmta('\\begin{theorem}[<>]\n\t<>\n\\end{theorem}', { i(1), i(2) })),
-  s({ trig = 'quad', snippetType = 'autosnippet' }, t '\\quad'),
 
   -- ============================================================================
   -- REFERENCES / LINKS

@@ -154,6 +154,7 @@ vim.o.relativenumber = true
 
 -- Enable mouse mode, can be useful for resizing splits for example!
 vim.o.mouse = 'a'
+vim.opt.mousefocus = true
 
 -- Don't show the mode, since it's already in the status line
 vim.o.showmode = false
@@ -888,124 +889,6 @@ require('lazy').setup({
     },
   },
 
-  { -- Autocompletion
-    'saghen/blink.cmp',
-    event = 'InsertEnter',
-    version = '1.*',
-
-    dependencies = {
-      -- Snippet Engine
-      {
-        'L3MON4D3/LuaSnip',
-        version = '2.*',
-
-        build = (function()
-          if vim.fn.has 'win32' == 1 or vim.fn.executable 'make' == 0 then
-            return
-          end
-          return 'make install_jsregexp'
-        end)(),
-
-        dependencies = {
-          {
-            'rafamadriz/friendly-snippets',
-          },
-        },
-
-        config = function()
-          local ls = require 'luasnip'
-
-          require('luasnip.loaders.from_vscode').lazy_load()
-
-          require('luasnip.loaders.from_vscode').load {
-            paths = { vim.fn.stdpath 'config' .. '/snippets' },
-          }
-
-          -- Extend LaTeX snippets to Markdown
-          ls.filetype_extend('markdown', { 'tex', 'latex' })
-
-          -- Enable autosnippets
-          ls.config.set_config {
-            enable_autosnippets = true,
-            store_selection_keys = '<C-f>',
-          }
-
-          -- Load Lua snippets
-          require('luasnip.loaders.from_lua').lazy_load {
-            paths = { vim.fn.stdpath 'config' .. '/luasnippets' },
-          }
-        end,
-      },
-
-      'folke/lazydev.nvim',
-    },
-
-    --- @module 'blink.cmp'
-    --- @type blink.cmp.Config
-    opts = {
-      keymap = {
-        preset = 'enter',
-
-        -- Manually open completion menu
-        ['<C-l>'] = { 'show' },
-
-        -- LuaSnip navigation
-        ['<C-j>'] = { 'snippet_forward', 'fallback' },
-        ['<C-k>'] = { 'snippet_backward', 'fallback' },
-      },
-
-      appearance = {
-        nerd_font_variant = 'mono',
-      },
-
-      completion = {
-        -- Do not automatically show completion suggestions
-        menu = {
-          auto_show = false,
-        },
-        documentation = {
-          auto_show = true,
-          auto_show_delay_ms = 500,
-        },
-        trigger = {
-          show_in_snippet = false,
-        },
-        ghost_text = {
-          enabled = true,
-        },
-      },
-
-      sources = {
-        default = {
-          'lsp',
-          'path',
-          'snippets',
-          'buffer',
-          'lazydev',
-        },
-        providers = {
-          snippets = { score_offset = 50 },
-          lazydev = {
-            module = 'lazydev.integrations.blink',
-            score_offset = 100,
-          },
-        },
-      },
-
-      snippets = {
-        preset = 'luasnip',
-      },
-
-      fuzzy = {
-        implementation = 'lua',
-      },
-
-      signature = {
-        enabled = true,
-      },
-    },
-  },
-
   -- Highlight todo, notes, etc in comments
   { 'folke/todo-comments.nvim', event = 'VimEnter', dependencies = { 'nvim-lua/plenary.nvim' }, opts = { signs = false } },
 
@@ -1092,8 +975,9 @@ require('lazy').setup({
   -- require 'kickstart.plugins.nvim-orgmode',
   require 'kickstart.plugins.nvim-autopairs',
   --require 'kickstart.plugins.nvim-cmp',
+  require 'kickstart.plugins.blink',
   --require 'kickstart.plugins.markdown-preview',
-  --require 'kickstart.plugins.markdown',
+  require 'kickstart.plugins.markdown',
   require 'kickstart.plugins.flash',
   require 'kickstart.plugins.aerial',
   require 'kickstart.plugins.twilight',
@@ -1104,8 +988,8 @@ require('lazy').setup({
 
   --colorschemes:
   --require 'kickstart.plugins.kanagawa',
-  require 'kickstart.plugins.gruvbox-material',
-  --require 'kickstart.plugins.tokyonight',
+  --require 'kickstart.plugins.gruvbox-material',
+  require 'kickstart.plugins.tokyonight',
   --
   require 'kickstart.plugins.bufferline',
   --require 'kickstart.plugins.alpha', -- for nice startup
@@ -1113,9 +997,12 @@ require('lazy').setup({
   require 'kickstart.plugins.conform', -- used for formatting
   require 'kickstart.plugins.nvim-ufo', -- computes folds asynchronously
   require 'kickstart.plugins.auto-session',
+  require 'kickstart.plugins.vim-uriencode',
   --require 'kickstart.plugins.mysite',
-  --require 'kickstart.plugins.nvim-surround',
+  require 'kickstart.plugins.nvim-surround',
   --require 'kickstart.plugins.true-zen',
+  --require 'kickstart.plugins.codex',
+  require 'kickstart.plugins.copilot',
   -- NOTE: The import below can automatically add your own plugins, configuration, etc from `lua/custom/plugins/*.lua`
   --    This is the easiest way to modularize your config.
   --
